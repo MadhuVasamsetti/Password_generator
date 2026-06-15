@@ -3,38 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Password Generator</title>
+    <title>Premium Password Generator</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="container">
-        <h1>Password Generator</h1>
+<div class="background"></div>
 
-        <div class="password-box">
-            <input type="text" id="password" readonly>
-            <button id="copyBtn">Copy</button>
-        </div>
+<div class="container">
 
-        <div class="settings">
-            <label>Password Length:
-                <span id="lengthValue">12</span>
-            </label>
+    <h1>🔐 Password Generator</h1>
+    <p>Create secure and powerful passwords instantly.</p>
 
-            <input
-                type="range"
-                id="length"
-                min="4"
-                max="30"
-                value="12"
-            >
-        </div>
-
-        <button id="generateBtn">Generate Password</button>
-
+    <div class="password-box">
+        <input type="text" id="password" readonly>
+        <button id="copyBtn">📋</button>
     </div>
 
-    <script src="script.js"></script>
+    <div class="slider-section">
+        <label>
+            Length:
+            <span id="lengthValue">12</span>
+        </label>
+
+        <input type="range"
+               min="6"
+               max="30"
+               value="12"
+               id="lengthSlider">
+    </div>
+
+    <button id="generateBtn">
+        Generate Password
+    </button>
+
+    <div class="strength">
+        <span>Password Strength</span>
+
+        <div class="strength-bar">
+            <div id="strengthFill"></div>
+        </div>
+
+        <h3 id="strengthText">Medium</h3>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
 
 </body>
 </html>
