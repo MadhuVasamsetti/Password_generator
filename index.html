@@ -3,48 +3,162 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Premium Password Generator</title>
+    <title>CyberShield Pro</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet">
 </head>
+
 <body>
 
-<div class="background"></div>
+<div class="bg-circle circle1"></div>
+<div class="bg-circle circle2"></div>
 
 <div class="container">
 
-    <h1>🔐 Password Generator</h1>
-    <p>Create secure and powerful passwords instantly.</p>
-
-    <div class="password-box">
-        <input type="text" id="password" readonly>
-        <button id="copyBtn">📋</button>
+    <div class="header">
+        <h1>🛡 CYBERSHIELD PRO</h1>
+        <p>Military Grade Password Security Dashboard</p>
     </div>
 
-    <div class="slider-section">
-        <label>
-            Length:
-            <span id="lengthValue">12</span>
-        </label>
-
-        <input type="range"
-               min="6"
-               max="30"
-               value="12"
-               id="lengthSlider">
+    <div class="typing">
+        <span id="typingText"></span>
     </div>
 
-    <button id="generateBtn">
-        Generate Password
-    </button>
+    <div class="password-section">
 
-    <div class="strength">
-        <span>Password Strength</span>
+        <div class="password-box">
+
+            <input
+                type="text"
+                id="password"
+                readonly
+                placeholder="Generate Secure Password">
+
+            <button id="copyBtn">
+                📋
+            </button>
+
+        </div>
+
+        <div class="slider-box">
+
+            <label>
+                Password Length:
+                <span id="lengthValue">12</span>
+            </label>
+
+            <input
+                type="range"
+                id="lengthSlider"
+                min="6"
+                max="30"
+                value="12">
+
+        </div>
+
+        <div class="options">
+
+            <label>
+                <input type="checkbox" id="uppercase" checked>
+                Uppercase
+            </label>
+
+            <label>
+                <input type="checkbox" id="lowercase" checked>
+                Lowercase
+            </label>
+
+            <label>
+                <input type="checkbox" id="numbers" checked>
+                Numbers
+            </label>
+
+            <label>
+                <input type="checkbox" id="symbols" checked>
+                Symbols
+            </label>
+
+        </div>
+
+        <button id="generateBtn">
+            Generate Password
+        </button>
+
+    </div>
+
+    <div class="strength-section">
+
+        <h3>Password Strength</h3>
 
         <div class="strength-bar">
             <div id="strengthFill"></div>
         </div>
 
-        <h3 id="strengthText">Medium</h3>
+        <p id="strengthText">
+            Medium
+        </p>
+
+        <h4>
+            Entropy:
+            <span id="entropy">0</span> bits
+        </h4>
+
+    </div>
+
+    <div class="stats-card">
+
+        <h2>📊 Security Statistics</h2>
+
+        <div class="stat">
+            <span>Total Generated</span>
+            <span id="generatedCount">0</span>
+        </div>
+
+        <div class="stat">
+            <span>Strong Passwords</span>
+            <span id="strongCount">0</span>
+        </div>
+
+        <div class="stat">
+            <span>Weak Passwords</span>
+            <span id="weakCount">0</span>
+        </div>
+
+        <div class="stat">
+            <span>Average Length</span>
+            <span id="avgLength">0</span>
+        </div>
+
+    </div>
+
+    <div class="history">
+
+        <h2>📜 Password History</h2>
+
+        <ul id="historyList"></ul>
+
+        <button id="exportBtn">
+            Export History
+        </button>
+
+    </div>
+
+    <div class="tips">
+
+        <h2>🛡 Security Tips</h2>
+
+        <ul>
+            <li>Enable Two-Factor Authentication</li>
+            <li>Never reuse passwords</li>
+            <li>Use different passwords for every website</li>
+            <li>Avoid dictionary words</li>
+            <li>Use password managers</li>
+        </ul>
+
     </div>
 
 </div>
