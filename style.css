@@ -1,3 +1,7 @@
+/* =========================
+   GOOGLE FONT RESET
+========================= */
+
 *{
     margin:0;
     padding:0;
@@ -5,73 +9,229 @@
     font-family:'Poppins',sans-serif;
 }
 
+html{
+    scroll-behavior:smooth;
+}
+
 body{
     background:#020617;
-    color:white;
+    color:#fff;
     min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+    padding:40px 20px;
+}
+
+/* =========================
+   MATRIX CANVAS
+========================= */
+
+#matrix{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-5;
+}
+
+/* =========================
+   LOADER
+========================= */
+
+#loader{
+    position:fixed;
+    inset:0;
+    background:#000;
     display:flex;
     justify-content:center;
     align-items:center;
-    padding:30px;
-    overflow-x:hidden;
+    z-index:9999;
 }
 
-.bg-circle{
+.loader-content{
+    text-align:center;
+}
+
+.loader-content h1{
+    color:#00ffff;
+    font-size:3rem;
+
+    text-shadow:
+    0 0 10px #00ffff,
+    0 0 20px #00ffff,
+    0 0 40px #00ffff;
+}
+
+.loader-content p{
+    margin-top:10px;
+    color:#aaa;
+}
+
+/* =========================
+   FLOATING ORBS
+========================= */
+
+.orb{
     position:fixed;
     border-radius:50%;
-    filter:blur(100px);
-    z-index:-1;
+    filter:blur(120px);
+    z-index:-4;
 }
 
-.circle1{
+.orb1{
     width:300px;
     height:300px;
-    background:#00ffff;
+    background:#00ffff33;
     top:10%;
-    left:10%;
-    opacity:.15;
+    left:5%;
+    animation:orb1 12s infinite ease-in-out;
 }
 
-.circle2{
+.orb2{
     width:350px;
     height:350px;
-    background:#8b5cf6;
-    bottom:10%;
-    right:10%;
-    opacity:.15;
+    background:#8b5cf633;
+    right:5%;
+    top:20%;
+    animation:orb2 14s infinite ease-in-out;
 }
+
+.orb3{
+    width:250px;
+    height:250px;
+    background:#00ff8833;
+    bottom:10%;
+    left:30%;
+    animation:orb3 10s infinite ease-in-out;
+}
+
+@keyframes orb1{
+    50%{
+        transform:
+        translate(180px,100px);
+    }
+}
+
+@keyframes orb2{
+    50%{
+        transform:
+        translate(-150px,150px);
+    }
+}
+
+@keyframes orb3{
+    50%{
+        transform:
+        translate(120px,-120px);
+    }
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
 
 .container{
-    width:900px;
-    max-width:100%;
-    padding:30px;
-    border-radius:25px;
-    background:rgba(255,255,255,.05);
+    max-width:1200px;
+    margin:auto;
+
+    background:
+    rgba(255,255,255,.05);
+
     backdrop-filter:blur(20px);
-    border:1px solid rgba(255,255,255,.15);
+
+    border:
+    1px solid rgba(255,255,255,.1);
+
+    border-radius:30px;
+
+    padding:30px;
 
     box-shadow:
-    0 0 20px rgba(0,255,255,.2),
-    0 0 40px rgba(0,255,255,.1);
+    0 0 30px rgba(0,255,255,.15),
+    0 0 60px rgba(0,255,255,.08);
+
+    overflow:hidden;
+    position:relative;
 }
+
+/* =========================
+   HEADER
+========================= */
 
 .header{
     text-align:center;
-    margin-bottom:20px;
+    margin-bottom:30px;
 }
 
-.header h1{
-    color:#00ffff;
+.logo{
+    font-size:4rem;
     margin-bottom:10px;
 }
 
-.typing{
-    text-align:center;
+.header h1{
+
+    font-size:3rem;
+
     color:#00ffff;
-    min-height:30px;
-    margin-bottom:20px;
-    font-weight:600;
+
+    letter-spacing:2px;
+
+    text-shadow:
+    0 0 10px #00ffff,
+    0 0 20px #00ffff,
+    0 0 40px #00ffff;
 }
+
+.subtitle{
+    color:#cbd5e1;
+    margin-top:10px;
+}
+
+.typing{
+    margin-top:20px;
+    font-weight:600;
+    color:#00ff88;
+    min-height:30px;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card{
+
+    margin-top:25px;
+
+    padding:25px;
+
+    border-radius:25px;
+
+    background:
+    rgba(255,255,255,.05);
+
+    border:
+    1px solid rgba(255,255,255,.08);
+
+    transition:.4s;
+}
+
+.card:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+    0 0 20px rgba(0,255,255,.2);
+}
+
+.card h2{
+    margin-bottom:20px;
+    color:#00ffff;
+}
+
+/* =========================
+   PASSWORD BOX
+========================= */
 
 .password-box{
     display:flex;
@@ -79,148 +239,364 @@ body{
 }
 
 .password-box input{
+
     flex:1;
-    padding:15px;
+
+    padding:16px;
+
     border:none;
-    border-radius:12px;
-    font-size:18px;
+
+    border-radius:15px;
+
     background:#0f172a;
+
     color:white;
+
+    font-size:18px;
 }
 
 .password-box button{
-    width:60px;
+
+    width:70px;
+
     border:none;
-    border-radius:12px;
+
+    border-radius:15px;
+
     cursor:pointer;
-    font-size:20px;
+
     background:#00ffff;
+
+    font-size:22px;
+
+    transition:.3s;
 }
 
-.slider-box{
-    margin-top:20px;
+.password-box button:hover{
+    transform:scale(1.1);
 }
 
-.slider-box label{
+/* =========================
+   SLIDER
+========================= */
+
+.slider-section{
+    margin-top:25px;
+}
+
+.slider-header{
+
     display:flex;
+
     justify-content:space-between;
+
     margin-bottom:10px;
 }
 
-#lengthSlider{
+input[type="range"]{
     width:100%;
 }
 
+/* =========================
+   OPTIONS
+========================= */
+
 .options{
+
+    margin-top:25px;
+
     display:grid;
-    grid-template-columns:repeat(2,1fr);
+
+    grid-template-columns:
+    repeat(2,1fr);
+
     gap:15px;
-    margin-top:20px;
 }
 
 .options label{
+
     background:#0f172a;
+
     padding:12px;
-    border-radius:10px;
+
+    border-radius:12px;
+
+    cursor:pointer;
 }
 
+/* =========================
+   GENERATE BUTTON
+========================= */
+
 #generateBtn{
+
     width:100%;
-    margin-top:20px;
-    padding:15px;
+
+    margin-top:25px;
+
+    padding:16px;
+
     border:none;
-    border-radius:12px;
+
+    border-radius:15px;
+
     font-size:18px;
-    font-weight:bold;
+
+    font-weight:600;
+
     cursor:pointer;
 
-    background:linear-gradient(
+    color:white;
+
+    background:
+    linear-gradient(
     90deg,
     #00ffff,
     #8b5cf6
     );
 
-    color:white;
-    transition:.3s;
+    transition:.4s;
 }
 
 #generateBtn:hover{
+
     transform:scale(1.03);
+
+    box-shadow:
+    0 0 15px #00ffff,
+    0 0 40px #00ffff;
 }
 
-.strength-section{
-    margin-top:30px;
-}
+/* =========================
+   STRENGTH BAR
+========================= */
 
 .strength-bar{
-    height:12px;
-    background:#1e293b;
+
+    height:14px;
+
+    background:#0f172a;
+
     border-radius:20px;
+
     overflow:hidden;
-    margin:10px 0;
 }
 
 #strengthFill{
-    width:0%;
+
     height:100%;
+
+    width:0%;
+
     background:red;
+
     transition:.5s;
 }
 
-.stats-card,
-.history,
-.tips{
-    margin-top:30px;
-    padding:20px;
-    border-radius:20px;
-    background:rgba(255,255,255,.05);
+#strengthText{
+    margin-top:10px;
+    text-align:center;
 }
 
-.stat{
-    display:flex;
-    justify-content:space-between;
-    padding:12px 0;
-    border-bottom:1px solid rgba(255,255,255,.1);
+/* =========================
+   ENTROPY
+========================= */
+
+.entropy-box{
+    margin-top:20px;
+    text-align:center;
 }
+
+.entropy-value{
+
+    font-size:2rem;
+
+    color:#00ff88;
+
+    margin-top:10px;
+}
+
+/* =========================
+   RADAR
+========================= */
+
+.radar{
+
+    width:220px;
+    height:220px;
+
+    margin:auto;
+
+    border-radius:50%;
+
+    border:2px solid #00ff88;
+
+    position:relative;
+
+    animation:
+    radarRotate 5s linear infinite;
+}
+
+.radar-circle{
+
+    position:absolute;
+
+    inset:20px;
+
+    border-radius:50%;
+
+    border:1px solid #00ff88;
+}
+
+.radar-circle.small{
+    inset:60px;
+}
+
+.radar-line{
+
+    position:absolute;
+
+    width:50%;
+    height:2px;
+
+    background:#00ff88;
+
+    top:50%;
+    left:50%;
+
+    transform-origin:left;
+}
+
+@keyframes radarRotate{
+
+    from{
+        transform:rotate(0deg);
+    }
+
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+/* =========================
+   STATS
+========================= */
+
+.stats-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+    gap:20px;
+}
+
+.stat-box{
+
+    background:#0f172a;
+
+    padding:20px;
+
+    border-radius:15px;
+
+    text-align:center;
+}
+
+.stat-box h3{
+
+    color:#00ffff;
+
+    font-size:2rem;
+}
+
+/* =========================
+   HISTORY
+========================= */
 
 #historyList{
+
     list-style:none;
+
     margin-top:15px;
 }
 
 #historyList li{
+
     background:#0f172a;
-    padding:10px;
-    margin:10px 0;
+
+    padding:12px;
+
+    margin-bottom:10px;
+
     border-radius:10px;
+
     word-break:break-all;
 }
 
 #exportBtn{
+
     width:100%;
+
     margin-top:15px;
-    padding:12px;
+
+    padding:14px;
+
     border:none;
-    border-radius:10px;
-    cursor:pointer;
+
+    border-radius:12px;
+
     background:#8b5cf6;
+
     color:white;
+
+    cursor:pointer;
 }
 
-.tips ul{
-    margin-top:10px;
-    padding-left:20px;
+/* =========================
+   TIPS
+========================= */
+
+.tip{
+
+    background:#0f172a;
+
+    padding:12px;
+
+    border-radius:12px;
+
+    margin-bottom:12px;
 }
 
-.tips li{
-    margin:10px 0;
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+
+    margin-top:30px;
+
+    text-align:center;
+
+    color:#94a3b8;
 }
 
-@media(max-width:768px){
+/* =========================
+   RESPONSIVE
+========================= */
 
-    .container{
-        width:100%;
-        padding:20px;
+@media(max-width:900px){
+
+    .stats-grid{
+        grid-template-columns:
+        repeat(2,1fr);
+    }
+}
+
+@media(max-width:700px){
+
+    .header h1{
+        font-size:2rem;
     }
 
     .password-box{
@@ -233,5 +609,18 @@ body{
 
     .options{
         grid-template-columns:1fr;
+    }
+
+    .stats-grid{
+        grid-template-columns:1fr;
+    }
+
+    .container{
+        padding:20px;
+    }
+
+    .radar{
+        width:180px;
+        height:180px;
     }
 }

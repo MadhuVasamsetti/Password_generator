@@ -7,163 +7,260 @@
 
     <link rel="stylesheet" href="style.css">
 
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-<div class="bg-circle circle1"></div>
-<div class="bg-circle circle2"></div>
-
-<div class="container">
-
-    <div class="header">
-        <h1>🛡 CYBERSHIELD PRO</h1>
-        <p>Military Grade Password Security Dashboard</p>
+    <!-- Loader -->
+    <div id="loader">
+        <div class="loader-content">
+            <h1>CYBERSHIELD PRO</h1>
+            <p>Initializing Security Systems...</p>
+        </div>
     </div>
 
-    <div class="typing">
-        <span id="typingText"></span>
-    </div>
+    <!-- Matrix Background -->
+    <canvas id="matrix"></canvas>
 
-    <div class="password-section">
+    <!-- Floating Neon Orbs -->
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
 
-        <div class="password-box">
+    <!-- Main Container -->
+    <div class="container">
 
-            <input
-                type="text"
-                id="password"
-                readonly
-                placeholder="Generate Secure Password">
+        <!-- Header -->
+        <header class="header">
 
-            <button id="copyBtn">
-                📋
+            <div class="logo">
+                🛡
+            </div>
+
+            <h1>CYBERSHIELD PRO</h1>
+
+            <p class="subtitle">
+                Military Grade Password Security Dashboard
+            </p>
+
+            <div class="typing">
+                <span id="typingText"></span>
+            </div>
+
+        </header>
+
+        <!-- Password Generator Card -->
+        <section class="card">
+
+            <h2>🔐 Generate Secure Password</h2>
+
+            <div class="password-box">
+
+                <input
+                    type="text"
+                    id="password"
+                    readonly
+                    placeholder="Generate your secure password..."
+                >
+
+                <button id="copyBtn">
+                    📋
+                </button>
+
+            </div>
+
+            <!-- Length Slider -->
+            <div class="slider-section">
+
+                <div class="slider-header">
+                    <span>Password Length</span>
+                    <span id="lengthValue">16</span>
+                </div>
+
+                <input
+                    type="range"
+                    id="lengthSlider"
+                    min="6"
+                    max="40"
+                    value="16"
+                >
+
+            </div>
+
+            <!-- Options -->
+            <div class="options">
+
+                <label>
+                    <input type="checkbox" id="uppercase" checked>
+                    Uppercase
+                </label>
+
+                <label>
+                    <input type="checkbox" id="lowercase" checked>
+                    Lowercase
+                </label>
+
+                <label>
+                    <input type="checkbox" id="numbers" checked>
+                    Numbers
+                </label>
+
+                <label>
+                    <input type="checkbox" id="symbols" checked>
+                    Symbols
+                </label>
+
+            </div>
+
+            <button id="generateBtn">
+                Generate Password
             </button>
 
-        </div>
+        </section>
 
-        <div class="slider-box">
+        <!-- Security Radar -->
+        <section class="card radar-card">
 
-            <label>
-                Password Length:
-                <span id="lengthValue">12</span>
-            </label>
+            <h2>📡 Security Radar</h2>
 
-            <input
-                type="range"
-                id="lengthSlider"
-                min="6"
-                max="30"
-                value="12">
+            <div class="radar">
+                <div class="radar-circle"></div>
+                <div class="radar-circle small"></div>
+                <div class="radar-line"></div>
+            </div>
 
-        </div>
+        </section>
 
-        <div class="options">
+        <!-- Strength Section -->
+        <section class="card">
 
-            <label>
-                <input type="checkbox" id="uppercase" checked>
-                Uppercase
-            </label>
+            <h2>🛡 Password Analysis</h2>
 
-            <label>
-                <input type="checkbox" id="lowercase" checked>
-                Lowercase
-            </label>
+            <div class="strength-wrapper">
 
-            <label>
-                <input type="checkbox" id="numbers" checked>
-                Numbers
-            </label>
+                <div class="strength-bar">
 
-            <label>
-                <input type="checkbox" id="symbols" checked>
-                Symbols
-            </label>
+                    <div id="strengthFill"></div>
 
-        </div>
+                </div>
 
-        <button id="generateBtn">
-            Generate Password
-        </button>
+                <h3 id="strengthText">
+                    Medium
+                </h3>
+
+            </div>
+
+            <div class="entropy-box">
+
+                <h3>
+                    Entropy Score
+                </h3>
+
+                <div class="entropy-value">
+                    <span id="entropy">
+                        0
+                    </span>
+                    bits
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Statistics -->
+        <section class="card">
+
+            <h2>📊 Security Statistics</h2>
+
+            <div class="stats-grid">
+
+                <div class="stat-box">
+                    <h3 id="generatedCount">0</h3>
+                    <p>Generated</p>
+                </div>
+
+                <div class="stat-box">
+                    <h3 id="strongCount">0</h3>
+                    <p>Strong</p>
+                </div>
+
+                <div class="stat-box">
+                    <h3 id="weakCount">0</h3>
+                    <p>Weak</p>
+                </div>
+
+                <div class="stat-box">
+                    <h3 id="avgLength">0</h3>
+                    <p>Avg Length</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Password History -->
+        <section class="card">
+
+            <h2>📜 Password History</h2>
+
+            <ul id="historyList">
+
+            </ul>
+
+            <button id="exportBtn">
+                Export History
+            </button>
+
+        </section>
+
+        <!-- Security Tips -->
+        <section class="card">
+
+            <h2>🚀 Security Tips</h2>
+
+            <div class="tips">
+
+                <div class="tip">
+                    ✅ Enable Two-Factor Authentication
+                </div>
+
+                <div class="tip">
+                    ✅ Never Reuse Passwords
+                </div>
+
+                <div class="tip">
+                    ✅ Use Different Passwords for Every Website
+                </div>
+
+                <div class="tip">
+                    ✅ Avoid Dictionary Words
+                </div>
+
+                <div class="tip">
+                    ✅ Use Password Managers
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer>
+
+            <p>
+                CyberShield Pro © 2026
+            </p>
+
+            <p>
+                Built with HTML, CSS & JavaScript
+            </p>
+
+        </footer>
 
     </div>
 
-    <div class="strength-section">
-
-        <h3>Password Strength</h3>
-
-        <div class="strength-bar">
-            <div id="strengthFill"></div>
-        </div>
-
-        <p id="strengthText">
-            Medium
-        </p>
-
-        <h4>
-            Entropy:
-            <span id="entropy">0</span> bits
-        </h4>
-
-    </div>
-
-    <div class="stats-card">
-
-        <h2>📊 Security Statistics</h2>
-
-        <div class="stat">
-            <span>Total Generated</span>
-            <span id="generatedCount">0</span>
-        </div>
-
-        <div class="stat">
-            <span>Strong Passwords</span>
-            <span id="strongCount">0</span>
-        </div>
-
-        <div class="stat">
-            <span>Weak Passwords</span>
-            <span id="weakCount">0</span>
-        </div>
-
-        <div class="stat">
-            <span>Average Length</span>
-            <span id="avgLength">0</span>
-        </div>
-
-    </div>
-
-    <div class="history">
-
-        <h2>📜 Password History</h2>
-
-        <ul id="historyList"></ul>
-
-        <button id="exportBtn">
-            Export History
-        </button>
-
-    </div>
-
-    <div class="tips">
-
-        <h2>🛡 Security Tips</h2>
-
-        <ul>
-            <li>Enable Two-Factor Authentication</li>
-            <li>Never reuse passwords</li>
-            <li>Use different passwords for every website</li>
-            <li>Avoid dictionary words</li>
-            <li>Use password managers</li>
-        </ul>
-
-    </div>
-
-</div>
-
-<script src="script.js"></script>
+    <script src="script.js"></script>
 
 </body>
 </html>
